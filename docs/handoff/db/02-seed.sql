@@ -10,16 +10,16 @@ SET FOREIGN_KEY_CHECKS=0;
 SET SQL_MODE='NO_AUTO_VALUE_ON_ZERO';
 
 INSERT INTO `accountManagers` (`id`,`name`,`clients`,`capacity`,`load`) VALUES
-(NULL,'Derrick',3,6,'["eyecare","sofia","mugo"]'),
-(NULL,'Annabel',3,5,'["liberty","keldine","thika-ortho"]'),
-(NULL,'Mitch',2,5,'["westlands","salubrity"]');
+('am-derrick','Derrick',3,6,'["eyecare","sofia","mugo"]'),
+('am-annabel','Annabel',3,5,'["liberty","keldine","thika-ortho"]'),
+('am-mitch','Mitch',2,5,'["westlands","salubrity"]');
 
 INSERT INTO `production` (`id`,`name`,`role`,`payType`,`risk`,`currentLoad`,`jibble`,`clickup`) VALUES
-(NULL,'Grace Muthoni','Senior Designer','fixed-salary','low',4,'compliant','98%'),
-(NULL,'Brian Ochieng','Video Editor','per-deliverable','watch',7,'gaps','61%'),
-(NULL,'Faith Chebet','Content Writer','fixed-salary','low',5,'compliant','91%'),
-(NULL,'Kevin Njoroge','Video Editor','per-deliverable','high',9,'non-compliant','44%'),
-(NULL,'Sharon Wambui','Designer','fixed-salary','low',3,'compliant','95%');
+('prod-grace','Grace Muthoni','Senior Designer','fixed-salary','low',4,'compliant','98%'),
+('prod-brian','Brian Ochieng','Video Editor','per-deliverable','watch',7,'gaps','61%'),
+('prod-faith','Faith Chebet','Content Writer','fixed-salary','low',5,'compliant','91%'),
+('prod-kevin','Kevin Njoroge','Video Editor','per-deliverable','high',9,'non-compliant','44%'),
+('prod-sharon','Sharon Wambui','Designer','fixed-salary','low',3,'compliant','95%');
 
 INSERT INTO `budgets` (`id`,`category`,`department`,`budgeted`,`type`) VALUES
 ('bud1','Salaries','Production',1700000,'Expense'),
