@@ -714,6 +714,17 @@ CREATE TABLE `customRoles` (
   PRIMARY KEY (`ownerKey`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Patches applied on top of ANY role (base or custom) - e.g. updateAnyRole()
+-- patching md/ops's permissions. Distinct from customRoles, which defines
+-- whole new roles. ownerKey = the roleKey being patched; data = the patch.
+DROP TABLE IF EXISTS `roleOverrides`;
+CREATE TABLE `roleOverrides` (
+  `ownerKey` VARCHAR(96) NOT NULL,
+  `data` JSON NOT NULL,
+  `updatedAt` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`ownerKey`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 DROP TABLE IF EXISTS `reportRequests`;
 CREATE TABLE `reportRequests` (
   `id` VARCHAR(64) NOT NULL,
