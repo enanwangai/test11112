@@ -1,0 +1,403 @@
+/* ═══════════════════════════════════════════════════════════════
+   DESIGN SYSTEM — "Atelier" (Warm Archival, serious)
+   Everything brandable lives in the token block below. A whitelabel
+   instance overrides only these custom properties (see jdos/theme.js).
+═══════════════════════════════════════════════════════════════ */
+:root{
+  /* ── BRAND (whitelabel: override these 6) ───────────────── */
+  --brand:#164E45;            /* primary */
+  --brand-deep:#0E3B34;
+  --brand-ink:#0B2A26;
+  --brand-2:#B25A36;          /* secondary / secondary accent */
+  --brand-2-deep:#96482A;
+  --brand-tint:#E9F0ED;       /* primary at ~8% on paper */
+
+  /* ── PAGE FIELD (swappable background presets) ──────────── */
+  --field:#F1F0EC;            /* app background */
+  --field-2:#E9E8E2;          /* recessed */
+  --surface:#FDFDFC;          /* cards / panels */
+  --surface-2:#F5F4F0;        /* inset within a card */
+  --surface-3:#EAE9E4;        /* tracks, chips */
+  --texture:0;                /* 0 = flat, 1 = subtle grain */
+
+  /* ── INK ────────────────────────────────────────────────── */
+  --ink:#1B1A16;
+  --ink-2:#4A4842;
+  --muted:#79776F;
+  --muted-2:#9C9A92;
+  --onDark:#F3F2EE;
+  --onDark-2:#A6B2AD;
+
+  /* ── LINE ───────────────────────────────────────────────── */
+  --border:#E2E1DA;
+  --border-strong:#C9C7BE;
+  --hairline:#EBEAE4;
+
+  /* ── SEMANTIC ───────────────────────────────────────────── */
+  --green:#47694E;
+  --green-soft:#E9EFEA;
+  --amber:#9C7F4E;
+  --amber-soft:#F4EEE2;
+  --heart:#AC4B32;
+  --heart-soft:#F7EAE5;
+
+  /* ── MODULE ACCENT (set per view via [data-module]) ─────── */
+  --accent:var(--brand);
+  --accent-soft:var(--brand-tint);
+  --brand-fill:var(--brand);       /* filled chip/panel bg */
+  --on-brand-fill:#FDFDFC;         /* text on that fill */
+  --panel-ink:var(--brand-ink);    /* always-dark panel (digest banners) */
+  --on-panel-ink:#F3F2EE;
+
+  /* ── FORM ───────────────────────────────────────────────── */
+  --radius:12px;--radius-lg:16px;--radius-sm:8px;--radius-pill:999px;
+  --shadow-sm:0 1px 2px rgba(40,36,25,.035),0 4px 14px rgba(40,36,25,.04);
+  --shadow:0 2px 5px rgba(40,36,25,.05),0 14px 34px rgba(40,36,25,.07);
+  --shadow-drawer:-14px 0 48px rgba(30,28,20,.14);
+
+  /* ── TYPE ───────────────────────────────────────────────── */
+  --font-display:'Newsreader',Georgia,'Times New Roman',serif;
+  --font-body:'Figtree',ui-sans-serif,system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+
+  /* ── MOTION & DENSITY ───────────────────────────────────── */
+  --ease:cubic-bezier(.22,1,.36,1);
+  --spring:cubic-bezier(.34,1.42,.5,1);
+  --pad-card:1.35rem 1.5rem;
+  --pad-row:.85rem 1.2rem;
+  --gap:1rem;
+
+  /* ── LEGACY ALIASES (existing views reference these) ────── */
+  --teal:var(--brand);--teal-deep:var(--brand-deep);--teal-ink:var(--brand-ink);--teal-mid:#256B60;
+  --orange:var(--brand-2);--orange-deep:var(--brand-2-deep);
+  --snow:#FDFDFC;--paper:var(--field);
+}
+
+/* ── BACKGROUND PRESETS ─────────────────────────────────── */
+[data-bg="stone"]{--field:#F1F0EC;--field-2:#E9E8E2;--surface:#FDFDFC;--surface-2:#F5F4F0;--surface-3:#EAE9E4;--border:#E2E1DA;--border-strong:#C9C7BE;--texture:0}
+[data-bg="slate"]{--field:#EDEFEF;--field-2:#E3E7E7;--surface:#FCFDFD;--surface-2:#F2F5F5;--surface-3:#E6EAEA;--border:#DCE1E1;--border-strong:#C1C8C8;--texture:0}
+[data-bg="porcelain"]{--field:#F7F7F5;--field-2:#EFEFEC;--surface:#FFFFFF;--surface-2:#F8F8F6;--surface-3:#EFEFEB;--border:#E7E7E2;--border-strong:#CFCFC8;--texture:0}
+[data-bg="archive"]{--field:#F0EDE6;--field-2:#E7E3D9;--surface:#FCFBF7;--surface-2:#F4F1EA;--surface-3:#E9E5DC;--border:#E1DCD1;--border-strong:#C8C2B4;--texture:1}
+[data-bg="graphite"]{--field:#EAEAEA;--field-2:#E0E0E0;--surface:#FBFBFB;--surface-2:#F2F2F2;--surface-3:#E5E5E5;--border:#DEDEDE;--border-strong:#C4C4C4;--texture:0}
+
+/* ── DARK: deep teal-black, built from brand ────────────── */
+[data-theme="dark"]{
+  --field:#0C1917;--field-2:#081311;
+  --surface:#122320;--surface-2:#172C28;--surface-3:#1E3630;
+  --ink:#EDF1EF;--ink-2:#BDC8C4;--muted:#8B9994;--muted-2:#6E7C78;
+  --border:#223B36;--border-strong:#32524B;--hairline:#1C312C;
+  --brand:#4FA292;--brand-deep:#3B8878;--brand-ink:#EDF1EF;--brand-tint:#152F2A;
+  --brand-2:#D0764C;--brand-2-deep:#B25A36;
+  --green:#6FA47C;--green-soft:#152C20;
+  --amber:#C6A468;--amber-soft:#2A2417;
+  --heart:#D4715A;--heart-soft:#2E1A15;
+  --snow:#EDF1EF;
+  --brand-fill:#2A6B60;--on-brand-fill:#08201C;--panel-ink:#081916;--on-panel-ink:#EDF1EF;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.24);
+  --shadow:0 2px 5px rgba(0,0,0,.32),0 14px 34px rgba(0,0,0,.4);
+  --shadow-drawer:-14px 0 48px rgba(0,0,0,.5);
+  --texture:0;
+}
+
+/* ── DENSITY ────────────────────────────────────────────── */
+[data-density="compact"]{--pad-card:1rem 1.15rem;--pad-row:.6rem .9rem;--gap:.75rem;--radius:10px;--radius-lg:13px}
+
+/* ── MODULE ACCENT IDENTITY ─────────────────────────────── */
+/* Accents DERIVE from the licensee brand rather than being hardcoded,
+   so a rebrand carries the whole accent family with it. Each module
+   mixes the brand with a hue anchor: enough separation to read as its
+   own territory, enough brand DNA never to clash. */
+[data-module="dashboard"]{--accent:var(--brand);--accent-soft:var(--brand-tint)}
+[data-module="clients"]{--accent:color-mix(in oklch,var(--brand) 84%,#0E7A6E);--accent-soft:color-mix(in oklab,var(--accent) 10%,var(--surface))}
+[data-module="finance"]{--accent:color-mix(in oklch,var(--brand) 52%,#B8923F);--accent-soft:color-mix(in oklab,var(--accent) 12%,var(--surface))}
+[data-module="content"]{--accent:color-mix(in oklch,var(--brand) 34%,var(--brand-2));--accent-soft:color-mix(in oklab,var(--accent) 11%,var(--surface))}
+[data-module="team"]{--accent:color-mix(in oklch,var(--brand) 58%,#3C6E9E);--accent-soft:color-mix(in oklab,var(--accent) 11%,var(--surface))}
+[data-module="reporting"]{--accent:color-mix(in oklch,var(--brand) 58%,#6A5EA8);--accent-soft:color-mix(in oklab,var(--accent) 11%,var(--surface))}
+[data-module="pipeline"]{--accent:color-mix(in oklch,var(--brand) 50%,#8A6A32);--accent-soft:color-mix(in oklab,var(--accent) 11%,var(--surface))}
+[data-module="ops"]{--accent:color-mix(in oklch,var(--brand) 40%,var(--heart));--accent-soft:color-mix(in oklab,var(--accent) 11%,var(--surface))}
+[data-module="bi"]{--accent:color-mix(in oklch,var(--brand) 72%,#2F7F86);--accent-soft:color-mix(in oklab,var(--accent) 11%,var(--surface))}
+[data-module="tasks"]{--accent:color-mix(in oklch,var(--brand) 64%,#3F7F45);--accent-soft:color-mix(in oklab,var(--accent) 11%,var(--surface))}
+[data-module="requests"]{--accent:color-mix(in oklch,var(--brand) 44%,#9A5A2E);--accent-soft:color-mix(in oklab,var(--accent) 11%,var(--surface))}
+[data-module="admin"]{--accent:color-mix(in oklch,var(--brand) 46%,#6B6B62);--accent-soft:color-mix(in oklab,var(--accent) 10%,var(--surface))}
+
+/* Flat-accent mode — one brand colour across every module. The
+   compound selectors outweigh the single-attribute rules above. */
+html[data-flat-accent] [data-module="dashboard"],
+html[data-flat-accent] [data-module="clients"],
+html[data-flat-accent] [data-module="finance"],
+html[data-flat-accent] [data-module="content"],
+html[data-flat-accent] [data-module="team"],
+html[data-flat-accent] [data-module="reporting"],
+html[data-flat-accent] [data-module="pipeline"],
+html[data-flat-accent] [data-module="ops"],
+html[data-flat-accent] [data-module="bi"],
+html[data-flat-accent] [data-module="tasks"],
+html[data-flat-accent] [data-module="requests"],
+html[data-flat-accent] [data-module="admin"],
+html[data-flat-accent] [data-module],
+html[data-flat-accent]{--accent:var(--brand);--accent-soft:var(--brand-tint)}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--field);color:var(--ink);font-family:var(--font-body);-webkit-font-smoothing:antialiased;transition:background .3s var(--ease),color .3s var(--ease)}
+body{min-height:100vh;overflow:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:calc(var(--texture)*.5);
+  background-image:radial-gradient(rgba(120,104,74,.055) 1px,transparent 1px);background-size:4px 4px}
+a{color:var(--brand);text-decoration:none;transition:color .15s}
+a:hover{color:var(--brand-2)}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+img,svg{display:block;max-width:100%}
+input,textarea,select{font:inherit;color:inherit}
+::selection{background:var(--brand-2);color:#fff}
+
+.mono{font-family:var(--font-mono);font-feature-settings:"tnum"}
+h1,h2,h3,h4{font-family:var(--font-display);color:var(--ink);letter-spacing:-.018em;font-weight:500;line-height:1.1}
+h1{font-weight:400}
+p{color:var(--ink-2);line-height:1.55}
+.num,.jd-num{font-variant-numeric:tabular-nums}
+
+.eyebrow{font-size:9.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);font-weight:700;font-family:var(--font-body)}
+.eyebrow--accent{color:var(--accent)}
+
+/* ── BUTTONS ────────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.58rem 1.1rem;border-radius:var(--radius-pill);font-weight:600;font-size:12.5px;transition:.18s var(--ease);border:1px solid transparent;white-space:nowrap}
+.btn--primary{background:var(--brand-fill);color:var(--on-brand-fill);box-shadow:var(--shadow-sm)}
+.btn--primary:hover{background:var(--brand-deep);transform:translateY(-1px)}
+[data-theme="dark"] .btn--primary:hover{background:color-mix(in oklab,var(--brand-fill) 82%,#FFF)}
+.btn--primary:active{transform:translateY(0)}
+.btn--ghost{background:var(--surface);color:var(--ink);border-color:var(--border);box-shadow:var(--shadow-sm)}
+.btn--ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.btn--sm{padding:.4rem .85rem;font-size:11.5px}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none!important;box-shadow:none}
+
+/* ── CARDS ──────────────────────────────────────────────── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--pad-card);box-shadow:var(--shadow-sm);transition:transform .22s var(--ease),box-shadow .22s var(--ease),border-color .22s}
+.card:hover{border-color:var(--border-strong)}
+.card--lift:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.card--accent-red,.card--accent-amber,.card--accent-green,.card--accent-teal{position:relative;overflow:hidden;border-left-width:1px}
+.card--accent-red::before,.card--accent-amber::before,.card--accent-green::before,.card--accent-teal::before{content:"";position:absolute;top:0;left:0;right:0;height:3px}
+.card--accent-red::before{background:var(--heart)}
+.card--accent-amber::before{background:var(--amber)}
+.card--accent-green::before{background:var(--green)}
+.card--accent-teal::before{background:var(--accent)}
+
+/* ── PILLS ──────────────────────────────────────────────── */
+.pill{display:inline-flex;align-items:center;gap:.32rem;padding:.22rem .62rem;border-radius:var(--radius-pill);font-family:var(--font-body);font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;font-weight:700}
+.pill--green{background:var(--green-soft);color:var(--green)}
+.pill--amber{background:var(--amber-soft);color:var(--amber)}
+.pill--red{background:var(--heart-soft);color:var(--heart)}
+.pill--gray{background:var(--surface-3);color:var(--muted)}
+
+/* ── TABS: quiet underline ──────────────────────────────── */
+.jdr-tabs{display:flex;gap:1.5rem;margin-bottom:1.5rem;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.jdr-tabs button{padding:0 0 .75rem;border:none;border-bottom:2px solid transparent;background:none;font-size:12.5px;color:var(--muted);font-weight:500;margin-bottom:-1px;transition:.16s}
+.jdr-tabs button:hover{color:var(--ink)}
+.jdr-tabs button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:700}
+
+/* ── DISCLOSURE ─────────────────────────────────────────── */
+.jdx-disclose{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.jdx-disclose__head{display:flex;align-items:center;justify-content:space-between;width:100%;padding:.85rem 1.1rem;text-align:left;gap:1rem;transition:background .15s}
+.jdx-disclose__head:hover{background:var(--surface-2)}
+.jdx-disclose__chevron{transition:transform .24s var(--spring);color:var(--muted);flex-shrink:0}
+.jdx-disclose.open .jdx-disclose__chevron{transform:rotate(90deg)}
+.jdx-disclose__body{padding:0 1.1rem 1.1rem;animation:jdxIn .26s var(--ease)}
+@keyframes jdxIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.dot--green{background:var(--green)}
+.dot--amber{background:var(--amber)}
+.dot--red{background:var(--heart)}
+
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:5px;border:2px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-thumb:hover{background:var(--muted-2);background-clip:content-box}
+::-webkit-scrollbar-track{background:transparent}
+
+button,a,input,select,textarea{outline:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ── MOTION: staggered entry for lists & grids ──────────── */
+@keyframes jdRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.jd-rise>*{animation:jdRise .42s var(--ease) both}
+.jd-rise>*:nth-child(1){animation-delay:.02s}.jd-rise>*:nth-child(2){animation-delay:.06s}
+.jd-rise>*:nth-child(3){animation-delay:.1s}.jd-rise>*:nth-child(4){animation-delay:.14s}
+.jd-rise>*:nth-child(5){animation-delay:.18s}.jd-rise>*:nth-child(6){animation-delay:.22s}
+.jd-rise>*:nth-child(7){animation-delay:.26s}.jd-rise>*:nth-child(8){animation-delay:.3s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+
+/* ── SHARED UTILITIES ───────────────────────────────────── */
+.jdc-iconbtn{width:27px;height:27px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);font-size:12px;color:var(--muted);transition:.15s}
+.jdc-iconbtn:hover,.jdc-iconbtn:focus-visible{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.jdc-linklike{background:none;border:none;text-decoration:underline;text-underline-offset:2px;text-align:left;color:var(--brand);font:inherit;cursor:pointer}
+.jdc-linklike:hover{color:var(--brand-2)}
+.jd-palette-backdrop{position:fixed;inset:0;background:color-mix(in oklab,var(--brand-ink) 55%,transparent);backdrop-filter:blur(3px);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding-top:8vh;overflow-y:auto;animation:jdFade .2s var(--ease)}
+@keyframes jdFade{from{opacity:0}to{opacity:1}}
+.jd-palette{width:min(520px,90vw);background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--border);margin-bottom:2rem;animation:jdPop .3s var(--spring)}
+@keyframes jdPop{from{opacity:0;transform:translateY(-14px) scale(.98)}to{opacity:1;transform:none}}
+.jdc-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1rem}
+.jdc-form-grid label{display:flex;flex-direction:column;gap:.32rem;font-size:9.5px;color:var(--muted);letter-spacing:.13em;text-transform:uppercase;font-weight:700}
+.jdc-form-grid input,.jdc-form-grid select,.jdc-form-grid textarea{padding:.58rem .75rem;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:13px;font-family:var(--font-body);font-weight:400;letter-spacing:0;text-transform:none;color:var(--ink);background:var(--surface);transition:.15s}
+.jdc-form-grid input:focus,.jdc-form-grid select:focus,.jdc-form-grid textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+
+/* ── RIGHT-SIDE INSPECTOR DRAWER ────────────────────────── */
+.jd-drawer-backdrop{position:fixed;inset:0;background:color-mix(in oklab,var(--brand-ink) 34%,transparent);z-index:110;animation:jdFade .22s var(--ease)}
+.jd-drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,94vw);background:var(--surface);border-left:1px solid var(--border);box-shadow:var(--shadow-drawer);z-index:111;display:flex;flex-direction:column;animation:jdSlide .34s var(--ease)}
+@keyframes jdSlide{from{transform:translateX(30px);opacity:.4}to{transform:none;opacity:1}}
+.jd-drawer__head{padding:1.3rem 1.5rem 1.1rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.jd-drawer__head h2{font-size:20px}
+.jd-drawer__body{flex:1;overflow-y:auto;padding:1.3rem 1.5rem}
+.jd-drawer__foot{padding:1rem 1.5rem;border-top:1px solid var(--border);display:flex;gap:.5rem;background:var(--surface-2)}
+
+/* ── AVATAR ─────────────────────────────────────────────── */
+.jd-avatar{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-body);font-weight:700;font-size:10.5px;color:#fff;flex-shrink:0;letter-spacing:.02em}
+.jd-avatar--lg{width:40px;height:40px;font-size:13px}
+.jd-avatar--sm{width:22px;height:22px;font-size:9px}
+
+/* ── STAT BAND: serif numerals ──────────────────────────── */
+.jdtk-stats{display:flex;gap:0;margin-bottom:1.3rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);overflow:hidden}
+.jdtk-stats div{display:flex;flex-direction:column;gap:.35rem;flex:1;padding:1.05rem 1.3rem;border-right:1px solid var(--border);position:relative}
+.jdtk-stats div:last-child{border-right:none}
+.jdtk-stats div::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent);opacity:0;transition:opacity .2s}
+.jdtk-stats div:hover::before{opacity:1}
+.jdtk-stats strong{font-family:var(--font-display);font-size:27px;font-weight:400;color:var(--ink);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.jdtk-stats span{font-size:9.5px;color:var(--muted);letter-spacing:.13em;text-transform:uppercase;font-weight:700}
+
+/* ── SEGMENTED / TOGGLES ────────────────────────────────── */
+.jdtk-seg{display:inline-flex;border:1px solid var(--border);border-radius:var(--radius-pill);overflow:hidden;background:var(--surface);box-shadow:var(--shadow-sm);padding:2px}
+.jdtk-seg button{padding:.42rem .95rem;font-size:12px;color:var(--muted);background:none;border-radius:var(--radius-pill);font-weight:600;transition:.18s var(--ease)}
+.jdtk-seg button:hover{color:var(--ink)}
+.jdtk-seg button.on{background:var(--accent);color:#FDFDFC}
+.jdtk-toggle{padding:.48rem 1rem;border:1px solid var(--border);border-radius:var(--radius-pill);font-size:12px;color:var(--muted);background:var(--surface);font-weight:600;transition:.18s;box-shadow:var(--shadow-sm)}
+.jdtk-toggle:hover{color:var(--ink);border-color:var(--border-strong)}
+.jdtk-toggle.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.jdtk-priority{width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--muted-2)}
+.jdtk-priority--high{background:var(--heart)}
+.jdtk-priority--medium{background:var(--amber)}
+
+@media(max-width:640px){
+  .jd-main{margin-left:52px!important;padding:1.2rem 1rem 3rem!important}
+  .btn{min-height:40px}
+  .jdtk-stats{flex-wrap:wrap}
+  .jdtk-stats div{border-bottom:1px solid var(--border);min-width:50%}
+  .jdc-form-grid,.jdr-entry-grid,.jdf-grid,.jdd-kpis,.jdd-grid,.jdteam-kpis,.jdt-am-grid,.jdf-budget-grid{grid-template-columns:1fr!important}
+}
+
+/* Retarget bespoke row/card classes onto the unified system */
+.jdgoal-row,.jdrec-row,.jdob-card,.jdpk-card,.jdgoal-row__head,.jdob-card__head{border-radius:var(--radius)!important}
+.jdgoal-row,.jdob-card,.jdrec-row{background:var(--surface)!important;border:1px solid var(--border)!important;padding:1rem 1.2rem!important;transition:border-color .15s,transform .2s var(--ease);box-shadow:var(--shadow-sm)!important}
+.jdgoal-row:hover,.jdob-card:hover,.jdrec-row:hover{border-color:var(--border-strong);transform:translateY(-1px)}
+.jdgoal-row__head,.jdob-card__head{font-size:13px}
+.jdgoal-bar,.jdob-bar{height:5px!important;background:var(--surface-3)!important;border-radius:var(--radius-pill)!important;overflow:hidden;margin-top:.6rem!important}
+.jdgoal-bar div,.jdob-bar div{height:100%;background:var(--accent);border-radius:var(--radius-pill);transition:width .5s var(--ease)}
+.jdrec-row{display:flex;gap:.9rem;align-items:flex-start}
+.jdpk-card{padding:1.2rem 1.4rem!important}
+
+/* ── CANONICAL DATA TABLE ───────────────────────────────── */
+.jdt-table{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm)}
+.jdt-row{display:grid;gap:1rem;padding:var(--pad-row);align-items:center;font-size:13px;border-bottom:1px solid var(--hairline);color:var(--ink);transition:background .14s}
+.jdt-row:last-child{border-bottom:none}
+.jdt-row:not(.jdt-row--head):hover{background:var(--surface-2)}
+.jdt-row--head{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:700;border-bottom:1px solid var(--border-strong);padding-top:.68rem;padding-bottom:.68rem;background:var(--surface)}
+.jdt-name{font-weight:600;color:var(--ink)}
+.jdt-row>span{display:flex;align-items:center;gap:.45rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jdt-row>span:last-child{justify-content:flex-end;gap:.3rem;flex-shrink:0;opacity:0;transition:opacity .16s}
+.jdt-row:hover>span:last-child,.jdt-row>span:last-child:focus-within{opacity:1}
+.jdt-row--head>span:last-child{opacity:1}
+.jdt-row .pill{flex-shrink:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;line-height:1.55}
+@media(max-width:900px){.jdt-row>span:last-child{opacity:1}}
+
+/* ── UNIFIED ITEM ROW ───────────────────────────────────── */
+.jd-item-list{display:flex;flex-direction:column;gap:.65rem}
+.jd-item-row{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.2rem;transition:border-color .15s,transform .2s var(--ease);box-shadow:var(--shadow-sm)}
+.jd-item-row:hover{border-color:var(--border-strong);transform:translateY(-1px)}
+.jd-item-row__head{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap}
+.jd-item-row__title{display:flex;align-items:center;gap:.6rem;font-size:13px;color:var(--ink);font-weight:600}
+.jd-item-row__title .mono{font-weight:400;color:var(--muted);font-size:10.5px}
+.jd-item-row__body{font-size:13px;color:var(--ink-2);margin-top:.5rem;line-height:1.55}
+.jd-item-row__meta{font-size:10.5px;color:var(--muted);margin-top:.5rem;display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+.jd-item-row__bar{height:5px;background:var(--surface-3);border-radius:var(--radius-pill);overflow:hidden;margin-top:.7rem}
+.jd-item-row__bar div{height:100%;background:var(--accent);border-radius:var(--radius-pill);transition:width .5s var(--ease)}
+.jd-item-row__actions{display:flex;gap:.3rem;margin-top:.6rem;padding-top:.6rem;border-top:1px solid var(--hairline)}
+
+/* ── MODULE SECTION HEADER ──────────────────────────────── */
+.jd-module-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.jd-module-head__title{display:flex;flex-direction:column;gap:.25rem}
+.jd-module-head__sub{font-size:12px;color:var(--muted)}
+
+/* ── EMPTY STATE ────────────────────────────────────────── */
+.jd-empty-state{padding:2.4rem 1.5rem;text-align:center;color:var(--muted);font-size:12.5px;background:var(--surface-2);border-radius:var(--radius);border:1px dashed var(--border-strong);line-height:1.6}
+
+.jdp-statutory{display:flex;gap:.65rem;margin-bottom:1rem;flex-wrap:wrap}
+.jdp-statutory__chip{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.5rem .8rem;display:flex;align-items:center;gap:.5rem}
+.jdp-statutory__chip .mono{font-size:9.5px;color:var(--muted);letter-spacing:.1em}
+.jdp-statutory__chip strong{font-size:12px;color:var(--ink)}
+.jdp-statutory__chip strong.soon{color:var(--heart)}
+.jdp-toast{background:var(--green-soft);border:1px solid var(--green);border-radius:var(--radius-sm);padding:.55rem .85rem;font-size:12px;color:var(--green);margin-bottom:1rem;font-weight:500}
+
+/* ── FINANCE NAV ────────────────────────────────────────── */
+.jdfn{margin-bottom:1.3rem}
+.jdfn__sections{display:flex;gap:.3rem;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:.7rem}
+.jdfn__sections button{padding:.45rem .95rem;border-radius:var(--radius-pill);font-size:12px;color:var(--muted);background:transparent;border:1px solid transparent;transition:.16s;font-weight:600}
+.jdfn__sections button:hover{background:var(--surface-2);color:var(--ink)}
+.jdfn__sections button.on{background:var(--accent);color:#FDFDFC}
+.jdfn__subtabs{display:flex;gap:1.2rem;margin-top:.75rem;padding-left:.2rem}
+.jdfn__subtabs button{font-size:12px;color:var(--muted);padding:.3rem 0;border-bottom:2px solid transparent;font-weight:500}
+.jdfn__subtabs button.on{color:var(--ink);font-weight:700;border-color:var(--accent)}
+.jdfn__subtabs button:hover{color:var(--ink)}
+
+/* ═══════════════════════════════════════════════════════════════
+   CROSS-MODE CORRECTIONS
+   Legacy view CSS used --teal-ink / --snow as BOTH ink and fill.
+   Those flip in dark mode, so filled elements are remapped here to
+   the mode-stable --brand-fill / --panel-ink pairs. Central fix so
+   individual view stylesheets stay untouched.
+═══════════════════════════════════════════════════════════════ */
+
+/* 1. Form controls — never inherit the browser's white default */
+input,select,textarea{background:var(--surface);color:var(--ink);border-color:var(--border)}
+input::placeholder,textarea::placeholder{color:var(--muted-2)}
+input:disabled,select:disabled,textarea:disabled{background:var(--surface-2);color:var(--muted);cursor:not-allowed}
+input[type="checkbox"],input[type="radio"]{accent-color:var(--accent);width:auto}
+input[type="date"],input[type="month"],input[type="time"]{color-scheme:light}
+[data-theme="dark"] input[type="date"],[data-theme="dark"] input[type="month"],[data-theme="dark"] input[type="time"]{color-scheme:dark}
+[data-theme="dark"] input,[data-theme="dark"] select,[data-theme="dark"] textarea{background:var(--surface-2)}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+
+/* 2. Selected / active pills, chips, toggles, tabs */
+.jdo-subnav button.on,.jdct-status-btn.on,.jdf-scenario.on,.jdk-viewtoggle button.on,
+.jdc-filter.on,.jdch-channel.active,.jdr-chip.on,.jdcal-cell.selected,
+.jdk-cal__item:hover,.jdtk-seg button.on,.jdfn__sections button.on{
+  background:var(--brand-fill)!important;color:var(--on-brand-fill)!important;border-color:var(--brand-fill)!important}
+.jdr-chip--custom{background:var(--brand-2)!important;color:#FDFDFC!important;border-color:var(--brand-2)!important}
+
+/* 3. Always-dark panels (Director's digest and friends) */
+.jdd-digest{background:var(--panel-ink)!important}
+.jdd-digest .eyebrow{color:color-mix(in oklab,var(--on-panel-ink) 62%,transparent)!important}
+.jdd-digest p,.jdd-digest strong{color:color-mix(in oklab,var(--on-panel-ink) 88%,transparent)!important}
+.jdd-period-toggle button{color:color-mix(in oklab,var(--on-panel-ink) 60%,transparent)!important;background:color-mix(in oklab,var(--on-panel-ink) 10%,transparent)!important}
+.jdd-period-toggle button.on{background:var(--brand-2)!important;color:#FDFDFC!important}
+.jdd-wage__marker{background:var(--ink)!important}
+
+/* 4. Progress-bar fills follow the module accent in both modes */
+.jdd-tasks__bar div,.jdd-top-client__bar div,.jdd-goal__fill,.jdcp-score-bar div,
+.jdob-bar div,.jdgoal-bar div,.jdrq-bar-fill,.jdp-funnel__bar{background:var(--accent)!important}
+.jdp-funnel__bar{color:var(--on-brand-fill)!important}
+.jdrq-tl-dot{background:var(--accent)!important}
+
+/* 5. Bordered emphasis boxes that assumed a light field */
+.jdc-bulkbar,.jdd-approvals,.jdd-alerts{border-color:var(--brand-2)!important}
+.jdct-card,.jdct-doc-preview,.jdk-cal__item,.jdrq-bar-track{background:var(--surface-2)}
+
+/* 6. Signature / document previews stay on true white (they are paper) */
+.jdsig-card__pad,.jd-letterhead{background:#FFFFFF!important;color:#1A1A1A}
+.jd-letterhead h1,.jd-letterhead h2,.jd-letterhead h3,.jd-letterhead strong,.jd-letterhead p,.jd-letterhead span,.jd-letterhead td,.jd-letterhead li{color:#1A1A1A}
+
+/* 7. Dark-mode shading on any surface-2 inset that reads too flat */
+[data-theme="dark"] .card{background:var(--surface)}
+[data-theme="dark"] .jdt-row--head{background:var(--surface-2)}
+[data-theme="dark"] .jd-empty-state{background:var(--surface-2)}
+
+/* 8. Anything that fills with the brand takes on-brand ink, not white */
+.jd-topbar__avatar,.jd-rail__role-opt.on{background:var(--brand-fill)!important;color:var(--on-brand-fill)!important}
+.jdd-heat--green,.jdd-heat--amber,.jdd-heat--red,.jdau-entry__icon{color:#FDFDFC}
+.jdrn-days.urgent{background:var(--heart)!important;color:#FDFDFC!important}

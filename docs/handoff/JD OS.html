@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JD OS — Jameela DigiFirm Operating System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="jdos/theme.js"></script>
+<link rel="stylesheet" href="jdos/styles.css">
+</head>
+<body>
+<div id="app"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script src="jdos/data.js"></script>
+<script type="text/babel" src="jdos/store.jsx"></script>
+<script type="text/babel" src="jdos/shell.jsx"></script>
+<script type="text/babel" src="jdos/views/dashboard.jsx"></script>
+<script type="text/babel" src="jdos/views/clients.jsx"></script>
+<script type="text/babel" src="jdos/views/team.jsx"></script>
+<script type="text/babel" src="jdos/views/pipeline.jsx"></script>
+<script type="text/babel" src="jdos/views/finance.jsx"></script>
+<script type="text/babel" src="jdos/views/reporting.jsx"></script>
+<script type="text/babel" src="jdos/views/portal.jsx"></script>
+<script type="text/babel" src="jdos/views/content.jsx"></script>
+<script type="text/babel" src="jdos/views/tasks.jsx"></script>
+<script type="text/babel" src="jdos/views/requests.jsx"></script>
+<script type="text/babel" src="jdos/views/chat.jsx"></script>
+<script type="text/babel" src="jdos/views/reimbursements.jsx"></script>
+<script type="text/babel" src="jdos/views/hr.jsx"></script>
+<script type="text/babel" src="jdos/views/theme-studio.jsx"></script>
+<script type="text/babel" src="jdos/views/admin.jsx"></script>
+<script type="text/babel" src="jdos/views/bi.jsx"></script>
+<script type="text/babel" src="jdos/views/calendar.jsx"></script>
+<script type="text/babel" src="jdos/views/audit.jsx"></script>
+<script type="text/babel" src="jdos/views/ops.jsx"></script>
+<script type="text/babel" src="jdos/views/login.jsx"></script>
+
+<script type="text/babel">
+function App(){
+  const { view, params, go } = useNav();
+  const { state, role } = useJDOS();
+  if(!state.authed) return <Login/>;
+  function render(){
+    if(!role.modules.includes(view)) return <StubView label={MODULES.find(m=>m.id===view)?.label || view}/>;
+    switch(view){
+      case "dashboard": return <Dashboard go={go}/>;
+      case "clients": return <Clients go={go} params={params}/>;
+      case "team": return <Team go={go}/>;
+      case "pipeline": return <Pipeline go={go}/>;
+      case "finance": return <Finance go={go} params={params}/>;
+      case "reporting": return <Reporting go={go}/>;
+      case "content": return <Content go={go}/>;
+      case "tasks": return <Tasks go={go}/>;
+      case "requests": return <Requests go={go}/>;
+      case "chat": return <Chat go={go}/>;
+      case "reimbursements": return <Reimbursements go={go}/>;
+      case "hr": return <Team go={go}/>;
+      case "admin": return <Admin go={go}/>;
+      case "bi": return <BI go={go}/>;
+      case "calendar": return <Calendar go={go}/>;
+      case "audit": return <AuditLog go={go}/>;
+      case "ops": return <Ops go={go}/>;
+      case "portal": return <Portal go={go}/>;
+      default: return <StubView label={MODULES.find(m=>m.id===view)?.label || view}/>;
+    }
+  }
+  return (
+    <div style={{display:"flex",height:"100vh"}}>
+      <Rail view={view} go={go}/>
+      <main style={{marginLeft:64,flex:1,padding:"2rem clamp(1.2rem,3vw,3rem) 4rem",maxWidth:1400,height:"100vh",overflowY:"auto"}} className="jd-main">
+        {render()}
+      </main>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById("app")).render(<JDOSProvider><App/></JDOSProvider>);
+</script>
+</body>
+</html>

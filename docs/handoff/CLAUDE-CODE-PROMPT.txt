@@ -1,0 +1,66 @@
+This project is JD OS — a finished React frontend for an agency ERP that
+needs a Python backend built. Read these four things in full before
+writing any code:
+
+  1. START-HERE.md          — the runbook and what's already done
+  2. BUILD-STEPS.md         — hosting, stack, security pattern, AI features,
+                              and the 11-step build order you'll follow
+  3. README.md              — full spec: schema reasoning, all 283 actions,
+                              roles and permissions, design tokens
+  4. jdos/store.jsx         — the central store. This IS the specification:
+                              its state tree is the schema, its `actions`
+                              object is the API surface, and BASE_ROLE_DEFS
+                              is the authorization model.
+
+Hard constraints — do not propose alternatives to these:
+
+  - Backend is Python 3.11+ / FastAPI / SQLAlchemy Core (NOT the ORM) /
+    PyMySQL / Pydantic. No Django — the schema and frontend already exist,
+    so its ORM, admin and migrations are machinery we'd work around.
+
+  - The database is already built and imported: 65 MySQL tables from
+    db/01-schema.sql, seeded from db/02-seed.sql. Both were generated from
+    jdos/data.js. Do not redesign the schema.
+
+  - Database columns are deliberately camelCase (clientId, dueDate,
+    monthlyFee) to match the frontend's field names. DO NOT convert them to
+    snake_case in API responses. snake_case is fine for internal Python
+    names only. The frontend is not being rewritten.
+
+  - The frontend is finished and stays as-is: static files on SiteGround,
+    compiling JSX in the browser on purpose. No build step, no bundler,
+    no npm. The API is deployed separately at api.<domain>, so CORS must
+    allow the frontend origin.
+
+  - ALL permission logic lives in one file, api/guard.py. No route file
+    writes its own SELECT.
+
+THE SINGLE MOST IMPORTANT REQUIREMENT
+
+Permissions are currently enforced in the browser only. Restricted data
+(client revenue, other Account Managers' clients) is present in the page
+and readable in devtools. Server-side, restricted fields must be ABSENT
+FROM THE RESPONSE, not hidden in the UI.
+
+Enforce this structurally with paired Pydantic response models — e.g.
+ClientFull (has value/monthlyFee) and ClientRestricted (cannot) — selected
+by role, so an endpoint that forgets to redact still cannot leak. The five
+rules are in BUILD-STEPS.md §5, and tests/test_permissions.py must prove
+each one by asserting the forbidden key is absent from the JSON.
+
+Role must come from the verified JWT, never from the request body.
+
+RIGHT NOW, WRITE NO CODE. Instead:
+
+  a) Tell me in your own words what this backend has to do.
+  b) Flag anything in the plan you think is wrong, risky, or won't work on
+     Railway/Render with managed MySQL.
+  c) List anything you need from me before starting.
+
+After that we work through BUILD-STEPS.md §7 one numbered step at a time.
+I'll tell you when to move on. Step 1 must be deployed and reachable in a
+browser before we go further — I'd rather diagnose a deploy problem against
+10 lines than 2,000.
+
+At the end of each step that touches data, show me only the permission
+checks you added and which of the five rules each one enforces.

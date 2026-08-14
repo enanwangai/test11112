@@ -1,0 +1,188 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>JD OS — System Documentation</title>
+<style>doc-page:not(:defined){visibility:hidden}
+body{font-family:Georgia,'Times New Roman',serif}
+h1{font-size:28px;color:#164E45;margin-bottom:.1em}
+h2{font-size:20px;color:#164E45;border-bottom:2px solid #164E45;padding-bottom:6px;margin-top:2em}
+h3{font-size:15px;color:#B15E1E;margin-top:1.4em;letter-spacing:.02em;text-transform:uppercase;font-size:12px}
+h4{font-size:14.5px;color:#164E45;margin-top:1.1em}
+p,li{font-size:14px;line-height:1.65;color:#222}
+table{width:100%;border-collapse:collapse;margin:1em 0;break-inside:avoid}
+th,td{border:1px solid #ccc;padding:6px 9px;font-size:12.5px;text-align:left;vertical-align:top}
+th{background:#EDF6F9;color:#164E45}
+.tag{display:inline-block;background:#EDF6F9;color:#164E45;border-radius:4px;padding:1px 7px;font-size:11px;margin:2px 3px 2px 0}
+.lede{font-size:15px;color:#555;font-style:italic;margin-bottom:1.5em}
+.usercard{background:#FAFAF8;border:1px solid #ddd;border-radius:8px;padding:14px 16px;margin:1em 0;break-inside:avoid}
+.usercard h4{margin-top:0}
+code{background:#f2f2f2;padding:1px 5px;border-radius:3px;font-size:12.5px}
+ul{margin:.4em 0}
+</style></head>
+<body>
+<doc-page margin="0.85in">
+
+<h1>JD OS</h1>
+<p class="lede">Jameela Digital Growth System — full documentation of what has been built, module by module, and what each user role can do.</p>
+
+<h2>1. What JD OS Is</h2>
+<p>JD OS is the internal operating system for Jameela DigiFirm — a single web application that runs client management, finance, HR, content production, reporting, business intelligence, and company administration for the agency. It replaces spreadsheets and disconnected tools with one system where a task, a piece of content, a service request, a KPI report, and a financial line item can all reference each other.</p>
+<p>The system is role-based: every person who logs in sees a version of the app scoped to their job — an Account Manager sees their own clients and tasks; the Head of Operations sees operations, staffing and client delivery; the Director sees everything including finance and forecasting; a Strategy Lead sees cross-client analytics and writes recommendations; Content Garage (production) staff see only their assigned work; and clients themselves get a separate portal.</p>
+
+<h2>2. Core Modules</h2>
+
+<h3>Executive Command Centre / Dashboard</h3>
+<p>The landing screen for leadership. Shows portfolio-wide health (client status, revenue, renewals at risk), team capacity, and operational alerts in one view. The Director's version includes full financials; the Head of Operations' version focuses on delivery, staffing, and client relationships without full financial visibility by default.</p>
+
+<h3>Client Management</h3>
+<ul>
+<li>Full client records: contact info, package (Mwanga, Momentum, Scale, Signature, Nexus), value, health status, start/renewal dates.</li>
+<li><strong>Client Health Score</strong> — a composite 0–100 score blending payment behaviour, communication responsiveness, performance trend, approval speed, the client's own 5-star ratings, and how well they're tracking against their package's expected growth journey. Can also be computed automatically from underlying signals.</li>
+<li><strong>Packages sub-module</strong> — defines what each package tier (Mwanga → Signature) is meant to deliver and by when, with pre-filled default KPIs per package (e.g. Mwanga tracks reach/followers; Momentum tracks leads/inquiries; Scale tracks bookings/revenue; Signature tracks thought-leadership metrics).</li>
+<li><strong>Renewal Pipeline</strong> — upcoming renewals bucketed by urgency, with revenue at risk.</li>
+<li><strong>Brand Assets</strong> — per-client file storage (logos, brand guidelines) visible to production.</li>
+<li><strong>Strategic Recommendations</strong> — a running log where the Strategy Lead (or Director) posts dated, actionable recommendations per client; each can be marked Open / Actioned / Dismissed.</li>
+<li>Full CRUD on all client records, KPI templates, and package definitions.</li>
+</ul>
+
+<h3>Reporting</h3>
+<ul>
+<li>Monthly KPI entry per client, filled in by the Account Manager against a template.</li>
+<li><strong>Flexible templates</strong> — Director/Ops define which KPIs and report sections appear per client; clients can request specific metrics (subject to Ops approval); custom free-text KPIs are supported per client.</li>
+<li>Reports auto-compare against each KPI's benchmark and the client's package-journey expectation, and surface AI-style suggestions alongside human commentary.</li>
+<li><strong>Percentile benchmarking</strong> — a client's KPIs are compared against anonymized peers.</li>
+<li><strong>Mandatory sign-off</strong> — every report must be signed by the Director or Head of Operations and cosigned by the Strategy Lead before it can be exported as PDF.</li>
+<li>One-click branded PDF export using the company letterhead; a shareable HTML version is also available.</li>
+<li>Full CRUD on KPI entries, templates, and client report requests.</li>
+</ul>
+
+<h3>BI Analytics</h3>
+<p>A dedicated cross-module analytics layer with 9 areas: Overview, Revenue & Finance, Clients & Retention, Production, Team, Pipeline, Requests & CSAT, a self-serve Report Builder, and Saved Dashboards (multiple pinned, resizable widgets per dashboard, each independently editable). Supports period comparison (month-over-month, QoQ, YoY), custom date ranges, cohort analysis by start month/package, and CSV/PDF export of any view.</p>
+
+<h3>Content Production Pipeline ("Content Garage")</h3>
+<ul>
+<li>Kanban board: Idea → Brief → Script → Production → Editing → Internal Review → Client Approval → Scheduled → Published.</li>
+<li>Content-type tagging (Blog, Reel, Carousel, Video, Email, Case Study, Ad Creative, Graphic) each with its own approval checklist.</li>
+<li>Drag-and-drop between stages; filters by client/owner/type/priority; overdue and stalled-item flags.</li>
+<li><strong>Recurring content templates</strong> — e.g. "monthly blog" auto-spawns a new card each cycle.</li>
+<li>Linked to Tasks: a content-type task automatically creates a matching pipeline card, and advancing the content stage updates the linked task's status automatically.</li>
+<li>Published content auto-logs into that client's KPI entry for the month.</li>
+<li>Client-facing approval/rejection with revision-round tracking.</li>
+</ul>
+
+<h3>Tasks</h3>
+<ul>
+<li>Board/List/"My Day" views; drag-and-drop; subtasks with checklists; task templates (reusable, with pre-built subtasks).</li>
+<li><strong>RAG flagging</strong> — automatic Red/Amber/Green status from due date and priority, or manually overridden by clicking the flag.</li>
+<li>Dependencies ("blocked by"), time estimates vs. logged hours, bulk reassign/reprioritize/delete.</li>
+<li>Reminders banner for overdue/due-today/due-tomorrow tasks; @mention notifications.</li>
+<li>Recurrence support; full CRUD throughout.</li>
+</ul>
+
+<h3>Service Requests</h3>
+<ul>
+<li>Helpdesk-style client conversation thread per request (content, meeting, billing, technical, other).</li>
+<li>SLA clock by priority (4h/24h/72h) with breach/soon/on-track badges and automatic escalation to high priority on breach.</li>
+<li>Internal staff-only notes with @mention-to-loop-in (mentioned staff become watchers with full access and get notified).</li>
+<li>Convert a request directly into a Task or a Content pipeline item.</li>
+<li>Attachments, canned replies, bulk actions, duplicate-request detection with one-click merge.</li>
+<li>Client satisfaction (CSAT) capture and trend; a dedicated Analytics tab (volume, resolution time, team workload balance).</li>
+<li>Unified activity timeline per request (opened → replies → notes → status changes → rating, chronologically).</li>
+</ul>
+
+<h3>Team &amp; Capacity (incl. HR)</h3>
+<ul>
+<li>Staff directory, workload/capacity view, remote/hybrid-ready scheduling.</li>
+<li><strong>HR sub-module:</strong> leave management (Kenyan statutory accrual, configurable in Admin), sick/compassionate leave with document upload, performance appraisals, employee records (contracts, ID/KRA PIN, emergency contacts), onboarding/offboarding checklists (customizable per onboarding type), org chart, payslip log.</li>
+<li>Onboarding checklist builder with templates per hire type.</li>
+</ul>
+
+<h3>Finance</h3>
+<ul>
+<li>Revenue, expenses (recurring vs one-off/fixed), budget vs. actual by department/category, multi-currency (KES/USD), approval workflow for large expenses.</li>
+<li><strong>Payroll</strong> — dynamic, editable deduction rates (PAYE, NSSF, SHA, Housing Levy) per payment group; contractor (5% WHT) vs. permanent employee handling; downloadable payslips and P9 forms for Director, HOO, and the individual.</li>
+<li><strong>Reimbursements</strong> — any non-Director staff can file an expense claim with a receipt/invoice image upload; routed for approval; reflected automatically as a Finance expense once approved.</li>
+<li><strong>Rolling 12-month forecasting</strong> with scenario modeling (add/remove a client or expense, compare named scenarios side-by-side), and FY revenue targets.</li>
+<li>Ledger matching expense entries to specific budget lines; Excel export for tax filing; AI-assisted suggestions in forecasting.</li>
+<li>Visible in full only to Director and Head of Operations by default — a specific "View client revenue/pricing" permission can be granted to others.</li>
+</ul>
+
+<h3>Pipeline (Sales)</h3>
+<p>Lead capture and stratification, including a bulk-upload-and-auto-categorize flow, verified-lead marking, and conversion tracking by stage, source, and Account Manager.</p>
+
+<h3>Ops Controls</h3>
+<ul>
+<li>QA checklists per content item, incident log (linkable to a service request), compliance acknowledgements.</li>
+<li><strong>Contract / NDA / SLA document builder</strong> — structured templates with sections and subsections, a shared clause library, and a shared variable library (Client Name, Effective Date, etc.) so anyone building a template knows exactly what merge fields are available.</li>
+<li>Document lifecycle: Draft → Sent → Signed → Active → Expired, with renewal/expiry reminders, version history, and a Director sign-off step before sending.</li>
+<li><strong>Signatories</strong> — each template specifies who must sign (client, employee, or company — Director or HOO). Director and HOO signatures can be saved once in Admin and are then applied automatically ("pre-signed") on every generated document.</li>
+<li>Generated documents export as branded PDF or Word, with the company letterhead and a mandatory "Powered by JD Nexus" footer.</li>
+</ul>
+
+<h3>Internal Chat</h3>
+<p>Staff-to-staff messaging with channels/DMs, @mentions feeding the notification bell, and full read history.</p>
+
+<h3>Client Portal</h3>
+<p>A separate, mobile-optimized view for clients: their content calendar and approvals, service requests with estimated response times, their KPI reports and ROI view, a 5-star rating they can leave (which feeds the client's Health Score elsewhere in the system), and document sign-off where relevant.</p>
+
+<h3>Admin</h3>
+<ul>
+<li><strong>Users &amp; Roles</strong> — add/edit/deactivate staff; create entirely new departments/roles (e.g. "Content Garage") with granular per-module permissions (view/edit/approve, own-items-only, financial visibility) via a Role Templates builder.</li>
+<li><strong>Role Permissions Matrix</strong> — full CRUD, edit any role's access directly from a table.</li>
+<li><strong>Company Settings</strong> — company name, logo upload, address/phone/email/website (these populate every generated document's letterhead automatically), KPI catalog editor, report-section catalog editor.</li>
+<li><strong>Saved Signatures</strong> — upload Director/HOO signatures once for pre-signed document generation.</li>
+<li><strong>Document Vault</strong> — shared storage for contracts, policies, brand assets.</li>
+<li><strong>Audit Log</strong> — tracks who changed what and when, across the system.</li>
+</ul>
+
+<h2>3. Roles &amp; What Each User Can Do</h2>
+
+<div class="usercard">
+<h4>Director</h4>
+<p>Full access to every module: Dashboard, Clients, Team, Pipeline, Finance, Reporting, Content, Calendar, Tasks, Requests, Chat, Admin, Audit Log, Ops Controls, BI Analytics.</p>
+<span class="tag">Edit finance</span><span class="tag">Forecasting</span><span class="tag">Manage report templates</span><span class="tag">Approve reimbursements</span><span class="tag">Approve leave</span><span class="tag">Manage HR</span><span class="tag">Manage Admin</span><span class="tag">View revenue</span><span class="tag">Sign reports</span>
+<p>Only the Director can create new roles/departments, reset a report's sign-off, and override certain permission gates.</p>
+</div>
+
+<div class="usercard">
+<h4>Head of Operations</h4>
+<p>Same module footprint as the Director, minus certain financial depth (no forecasting by default) and no Admin management.</p>
+<span class="tag">Edit finance</span><span class="tag">Recommend reimbursements</span><span class="tag">Approve leave &amp; sick leave</span><span class="tag">Manage HR</span><span class="tag">View revenue</span><span class="tag">Sign reports</span>
+<p>Owns day-to-day delivery, staffing, and client relationship oversight; sees output/HR/client relations more than deep financial forecasting.</p>
+</div>
+
+<div class="usercard">
+<h4>Strategy Lead</h4>
+<p>New role added for deep client strategy, analytics, and performance recommendations. Modules: Dashboard, Clients, Reporting, BI, Calendar, Tasks, Chat, Reimbursements.</p>
+<span class="tag">View revenue</span><span class="tag">Cosign reports</span><span class="tag">Write recommendations</span>
+<p>Cosigns every monthly client report alongside the Director/HOO, and is the primary author of the Strategic Recommendations log on each client.</p>
+</div>
+
+<div class="usercard">
+<h4>Account Manager (per-person: Derrick, Annabel, Mitch, etc.)</h4>
+<p>Modules: Dashboard, Clients, Pipeline, Reporting, Content, Calendar, Tasks, Requests, Chat, Reimbursements — scoped to their own clients only ("own-items-only").</p>
+<span class="tag">Submit reimbursements</span>
+<p>Cannot see company-wide revenue, other AMs' clients, forecasting, or Admin. Fills in monthly KPI numbers against the template Ops/Director set — cannot change what's tracked. Can request specific KPIs a client cares about, subject to approval.</p>
+</div>
+
+<div class="usercard">
+<h4>Content Garage (Production staff)</h4>
+<p>A department created via the Role Templates builder for content production staff. Scoped access: Content pipeline (their own assigned items), Tasks (assigned to them + team), Team chat, Calendar, Client brand assets (read-only), Reimbursements (submit only), and a simple "my work" Dashboard view.</p>
+</div>
+
+<div class="usercard">
+<h4>Client (Portal)</h4>
+<p>Not a staff role — a separate portal login per client. Can see their own content calendar and approve/reject items, submit service requests with an estimated response time, view their monthly KPI reports and ROI, leave a 5-star rating, and sign documents where required. Cannot see internal pricing structure beyond their own invoices, staff-only notes, or any other client's data.</p>
+</div>
+
+<h2>4. Cross-Cutting Systems</h2>
+<h3>Permissions</h3>
+<p>Access is controlled at three levels: (1) whole-module visibility, (2) sub-feature visibility within a module (e.g. Renewal Pipeline within Clients, or a specific Finance section), and (3) sensitive-field visibility (e.g. client revenue figures) — each independently grantable per role via Admin's Role Permissions Matrix and Role Templates builder.</p>
+<h3>Notifications</h3>
+<p>A single notification feed covers: overdue/due-soon tasks, @mentions in tasks/content/service-request notes, SLA breaches and escalations, new service-request activity for anyone assigned or watching, expiring documents, and reimbursement/leave approvals awaiting action.</p>
+<h3>Document Branding</h3>
+<p>Every system-generated document (reports, contracts, NDAs, payslips) uses one shared letterhead template: company logo and contact details pulled live from Admin → Company Settings, so updating the logo or contact info there updates every future document automatically. The footer "Powered by JD Nexus" is the only fixed, non-editable element.</p>
+<h3>Audit Trail</h3>
+<p>Every meaningful state change — client edits, report sign-offs, reimbursement approvals, permission changes, document generation — is logged with who, what, and when in the Audit Log.</p>
+
+</doc-page>
+<script src="doc-page.js"></script>
+<template id="__bundler_thumbnail"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#164E45"/><text x="50" y="58" font-size="36" fill="#FF7A00" text-anchor="middle" font-family="Georgia,serif">JD</text></svg></template>
+</body></html>
